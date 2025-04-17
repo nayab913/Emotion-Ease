@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme -->
+    <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- You can define primary, background, etc., colors here if needed -->
+    </style>
+
+    <!-- Actual app theme where we disable icon tint -->
+    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication">
+        <item name="android:icon">@null</item>
+    </style>
+
+</resources>

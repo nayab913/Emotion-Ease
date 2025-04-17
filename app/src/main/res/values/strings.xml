@@ -1,0 +1,20 @@
+<resources>
+    <string name="logo_description">Emotion Ease Logo</string>
+    <string name="slogan">Bringing Clarity to Your Emotions</string>
+    <string name="get_started">Get Started</string>
+    <string name="emotion_ease">Emotion Ease</string>
+    <string name="log_in">Log in</string>
+    <string name="signup">Sign up</string>
+    <string name="enter_email">Enter Email</string>
+    <string name="enter_password">Enter Password</string>
+    <string name="signup_now">Do not have an account? Signup Now</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="enter_name">Enter Name</string>
+    <string name="have_account">Already have an account? Log in</string>
+    <string name="welcome">Welcome Aina!</string>
+    <string name="select_age_group">Choose your age group to begin.</string>
+    <string name="kids">2-12</string>
+    <string name="teenage">13-19</string>
+    <string name="adults">20-40</string>
+    <string name="aged">41-50</string>
+</resources>
