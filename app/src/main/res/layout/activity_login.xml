@@ -13,8 +13,8 @@ android:background="@color/baby_pink">
     android:padding="24dp">
 
     <ImageView
-        android:layout_width="173dp"
-        android:layout_height="174dp"
+        android:layout_width="253dp"
+        android:layout_height="148dp"
         android:layout_gravity="center"
         android:layout_marginBottom="0dp"
         android:contentDescription="@string/logo_description"
@@ -41,28 +41,28 @@ android:background="@color/baby_pink">
 
     <!-- Tabs (Just UI for now) -->
     <LinearLayout
-        android:orientation="horizontal"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="30dp"
         android:background="@drawable/tab_bg"
-        android:padding="4dp"
-        android:layout_marginBottom="20dp">
+        android:orientation="horizontal"
+        android:padding="4dp">
 
         <TextView
-            android:text="@string/log_in"
-            android:background="@drawable/tab_selected"
-            android:textColor="#fff"
-            android:padding="10dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:background="@drawable/tab_selected"
+            android:padding="10dp"
+            android:text="@string/log_in"
+            android:textColor="#fff" />
 
         <TextView
             android:id="@+id/signupTextView"
-            android:text="@string/signup"
-            android:padding="10dp"
-            android:textColor="#8E44AD"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:padding="10dp"
+            android:text="@string/signup"
+            android:textColor="#8E44AD" />
     </LinearLayout>
 
     <!-- Email Field -->
@@ -93,8 +93,8 @@ android:background="@color/baby_pink">
 
     <Button
         android:id="@+id/loginButton"
-        android:layout_width="139dp"
-        android:layout_height="48dp"
+        android:layout_width="141dp"
+        android:layout_height="57dp"
         android:layout_marginBottom="20dp"
         android:backgroundTint="#8E44AD"
         android:text="@string/log_in"

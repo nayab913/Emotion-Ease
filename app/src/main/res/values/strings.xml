@@ -17,4 +17,15 @@
     <string name="teenage">13-19</string>
     <string name="adults">20-40</string>
     <string name="aged">41-50</string>
+    <string name="support_for_life">Tailored support for every stage of life.</string>
+    <string name="childpsmcqnoone">When did you notice any developmental delays or unusual behaviours?</string>
+    <string name="optionone">Never</string>
+    <string name="optiontwo">Sometimes</string>
+    <string name="optionthree">Often</string>
+    <string name="optionfour">Always</string>
+    <string name="heading">Pre-Screening Test</string>
+    <string name="subheading">Please answer the following pre-screenings tests questions to suggest a suitable test.</string>
+    <string name="next_button">Next </string>
+    <string name="childpsmcqnotwo">Does your child have difficulty staying still or is unusually hyperactive?</string>
+
 </resources>

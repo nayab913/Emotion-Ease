@@ -39,7 +39,7 @@
             android:id="@+id/tabLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="40dp"
+            android:layout_marginBottom="30dp"
             android:background="@drawable/tab_bg"
             android:orientation="horizontal"
             android:padding="4dp">

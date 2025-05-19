@@ -3,6 +3,9 @@ package com.example.myapplication
 import android.os.Bundle
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.gms.tasks.Task
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.AuthResult
 
 class SignupActivity : AppCompatActivity() {
 
@@ -13,11 +16,17 @@ class SignupActivity : AppCompatActivity() {
     private lateinit var confirmPasswordEditText: EditText
     private lateinit var signupButton: Button
     private lateinit var alreadyAccountTextView: TextView
-    private lateinit var loginTextView: TextView  // Optional if you want to switch tabs
+    private lateinit var loginTextView: TextView
+
+    // Firebase Authentication
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_signup) // Use your actual layout name here
+        setContentView(R.layout.activity_signup)
+
+        // Initialize Firebase Auth
+        auth = FirebaseAuth.getInstance()
 
         // Initialize UI elements
         nameEditText = findViewById(R.id.nameEditText)
@@ -28,13 +37,13 @@ class SignupActivity : AppCompatActivity() {
         alreadyAccountTextView = findViewById(R.id.alreadyAccountTextView)
         loginTextView = findViewById(R.id.loginTextView)
 
-        // Set up click listeners
+        // Sign Up Button Click
         signupButton.setOnClickListener {
             handleSignup()
         }
 
+        // Already have account? Go back to login
         alreadyAccountTextView.setOnClickListener {
-            // Optional: go back to login activity
             finish()
         }
     }
@@ -70,9 +79,19 @@ class SignupActivity : AppCompatActivity() {
             return
         }
 
-        // All validations passed
-        Toast.makeText(this, "Signup successful!", Toast.LENGTH_SHORT).show()
-
-        // TODO: Add Firebase or backend call here
+        // ✅ Firebase Authentication Signup
+        auth.createUserWithEmailAndPassword(email, password)
+            .addOnCompleteListener { task: Task<AuthResult> ->
+                if (task.isSuccessful) {
+                    Toast.makeText(this, "Signup successful!", Toast.LENGTH_SHORT).show()
+                    finish() // Go to login or main screen
+                } else {
+                    Toast.makeText(
+                        this,
+                        "Signup failed: ${task.exception?.message}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
     }
 }

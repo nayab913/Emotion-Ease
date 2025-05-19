@@ -9,6 +9,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
         <activity
+            android:name=".PreScreeeningChildMCQ3"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ2"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ1"
+            android:exported="false" />
+        <activity
             android:name=".AgeGroupSelection"
             android:exported="false" />
         <activity
