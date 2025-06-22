@@ -27,5 +27,12 @@
     <string name="subheading">Please answer the following pre-screenings tests questions to suggest a suitable test.</string>
     <string name="next_button">Next </string>
     <string name="childpsmcqnotwo">Does your child have difficulty staying still or is unusually hyperactive?</string>
-
+    <string name="childpsmcqnothree">Is your child easily upset or has frequent temper tantrums?</string>
+    <string name="childpsmcqnofour">Does your child have difficulty concentrating or is easily distracted?</string>
+    <string name="childpsmcqnofive">Do you notice any changes in your child's sleep patterns or sleepiness?</string>
+    <string name="childpsmcqnosix">Does your child have difficulty speaking or communicating?</string>
+    <string name="childpsmcqnoseven">Does your child have difficulty making decisions or making choices?</string>
+    <string name="childpsmcqnoeight">Does your child have difficulty making eye contact?</string>
+    <string name="childpsmcqnonine">Has your child shown a sudden drop in academic performance?</string>
+    <string name="childpsmcqnoten">Has your child said things like "I don’t want to be here"?</string>
 </resources>

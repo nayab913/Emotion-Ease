@@ -54,8 +54,9 @@ class LoginActivity : AppCompatActivity() {
             .addOnCompleteListener(this) { task: Task<AuthResult> ->
                 if (task.isSuccessful) {
                     Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
-                    // Move to main screen or home
-                    // startActivity(Intent(this, MainActivity::class.java))
+                    // Go to Age Group Selection page
+                    val intent = Intent(this, AgeGroupSelectionActivity::class.java)
+                    startActivity(intent)
                     finish()
                 } else {
                     Toast.makeText(this, "Login failed: ${task.exception?.message}", Toast.LENGTH_LONG).show()

@@ -17,31 +17,33 @@
         android:src="@drawable/ic_arrow_back" />
 
     <!-- Heading -->
+
+    <!-- Question Card -->
+
+    <!-- Progress Label -->
+
     <TextView
         android:id="@+id/headingText"
-        android:layout_width="315dp"
-        android:layout_height="38dp"
+        android:layout_width="280dp"
+        android:layout_height="56dp"
         android:layout_below="@id/backArrow"
         android:layout_alignParentStart="true"
         android:layout_alignParentEnd="true"
-        android:layout_marginStart="51dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="51dp"
+        android:layout_marginStart="58dp"
+        android:layout_marginTop="31dp"
+        android:layout_marginEnd="57dp"
         android:text="@string/heading"
         android:textAlignment="center"
         android:textColor="#0F0010"
         android:textSize="30sp"
         android:textStyle="bold" />
 
-    <!-- Question Card -->
-
-    <!-- Progress Label -->
     <LinearLayout
         android:id="@+id/questionCard"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:layout_height="393dp"
         android:layout_below="@id/headingText"
-        android:layout_marginTop="42dp"
+        android:layout_marginTop="23dp"
         android:background="@drawable/bg_question_card"
         android:elevation="4dp"
         android:orientation="vertical"
@@ -49,10 +51,10 @@
 
         <TextView
             android:id="@+id/questionText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_width="341dp"
+            android:layout_height="58dp"
             android:layout_marginBottom="16dp"
-            android:text="@string/childpsmcqnoone"
+            android:text="@string/childpsmcqnoseven"
             android:textColor="#000000"
             android:textSize="18sp" />
 
@@ -116,11 +118,16 @@
         android:layout_marginStart="50dp"
         android:layout_marginTop="15dp"
         android:layout_marginEnd="282dp"
-        android:text="3/10"
+        android:text="7/10"
         android:textColor="#000"
         android:textSize="16sp" />
 
     <!-- Progress Bar -->
+
+    <!-- Next Button -->
+
+    <!-- Bottom Navigation -->
+
     <ProgressBar
         android:id="@+id/progressBar"
         style="?android:attr/progressBarStyleHorizontal"
@@ -129,40 +136,42 @@
         android:layout_below="@id/progressLabel"
         android:layout_alignParentStart="true"
         android:layout_alignParentEnd="true"
-        android:layout_marginStart="53dp"
-        android:layout_marginTop="2dp"
-        android:layout_marginEnd="45dp"
+        android:layout_marginStart="47dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="27dp"
         android:max="100"
-        android:progress="21"
+        android:progress="70"
         android:progressDrawable="@drawable/custom_progress_bar" />
 
-    <!-- Next Button -->
     <Button
         android:id="@+id/nextButton"
-        android:layout_width="142dp"
-        android:layout_height="63dp"
+        android:layout_width="140dp"
+        android:layout_height="78dp"
         android:layout_below="@+id/progressBar"
         android:layout_alignParentStart="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginStart="211dp"
+        android:layout_marginStart="224dp"
         android:layout_marginLeft="16dp"
-        android:layout_marginTop="12dp"
-        android:layout_marginEnd="42dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="48dp"
         android:layout_marginRight="16dp"
-        android:layout_marginBottom="118dp"
+        android:layout_marginBottom="198dp"
         android:backgroundTint="#AB47BC"
         android:text="@string/next_button"
         android:textColor="#FFFFFF" />
 
-    <!-- Bottom Navigation -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="395dp"
-        android:layout_height="88dp"
+        android:layout_height="78dp"
+        android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginTop="627dp"
+        android:layout_marginStart="0dp"
+        android:layout_marginTop="797dp"
+        android:layout_marginEnd="0dp"
         android:layout_marginBottom="0dp"
         android:background="#EADCF3"
         app:menu="@menu/bottom_nav_menu" />

@@ -1,0 +1,82 @@
+package com.example.myapplication
+
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.example.myapplication.ScreeningData
+import com.google.android.material.bottomnavigation.BottomNavigationView
+
+class PreScreeningChildMCQ5Activity : AppCompatActivity() {
+
+    private var selectedScore: Int = -1
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_pre_screening_child_mcq5)
+
+        val backArrow = findViewById<ImageView>(R.id.backArrow)
+        val btnNever = findViewById<Button>(R.id.option1)
+        val btnSometimes = findViewById<Button>(R.id.option2)
+        val btnOften = findViewById<Button>(R.id.option3)
+        val btnAlways = findViewById<Button>(R.id.option4)
+        val nextButton = findViewById<Button>(R.id.nextButton)
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
+
+        btnNever.setOnClickListener {
+            selectedScore = 0
+            highlightSelected(btnNever, btnSometimes, btnOften, btnAlways)
+        }
+        btnSometimes.setOnClickListener {
+            selectedScore = 1
+            highlightSelected(btnSometimes, btnNever, btnOften, btnAlways)
+        }
+        btnOften.setOnClickListener {
+            selectedScore = 2
+            highlightSelected(btnOften, btnNever, btnSometimes, btnAlways)
+        }
+        btnAlways.setOnClickListener {
+            selectedScore = 3
+            highlightSelected(btnAlways, btnNever, btnSometimes, btnOften)
+        }
+
+        backArrow.setOnClickListener {
+            finish()
+        }
+
+        nextButton.setOnClickListener {
+            if (selectedScore == -1) {
+                Toast.makeText(this, "Please select an answer", Toast.LENGTH_SHORT).show()
+            } else {
+                ScreeningData.answers.add(selectedScore)
+                val intent = Intent(this, PreScreeningChildMCQ6Activity::class.java)
+                startActivity(intent)
+            }
+        }
+
+        bottomNav.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.home -> {
+                    startActivity(Intent(this, HomeActivity::class.java))
+                    true
+                }
+                R.id.profile -> {
+                    startActivity(Intent(this, ProfileActivity::class.java))
+                    true
+                }
+                R.id.settings -> {
+                    startActivity(Intent(this, SettingsActivity::class.java))
+                    true
+                }
+                else -> false
+            }
+        }
+    }
+
+    private fun highlightSelected(selected: Button, vararg others: Button) {
+        selected.setBackgroundResource(R.drawable.tab_selected)
+        others.forEach { it.setBackgroundResource(R.drawable.tab_bg) }
+    }
+}

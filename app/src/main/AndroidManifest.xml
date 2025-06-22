@@ -9,13 +9,40 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
         <activity
-            android:name=".PreScreeeningChildMCQ3"
+            android:name=".PreScreeningChildMCQ1"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ3"
             android:exported="false" />
         <activity
             android:name=".PreScreeningChildMCQ2"
             android:exported="false" />
         <activity
-            android:name=".PreScreeningChildMCQ1"
+            android:name=".PreScreeeningChildMCQ1"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ10"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ9"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ8"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ7"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ6"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ5"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeningChildMCQ4"
+            android:exported="false" />
+        <activity
+            android:name=".PreScreeeningChildMCQ3"
             android:exported="false" />
         <activity
             android:name=".AgeGroupSelection"
