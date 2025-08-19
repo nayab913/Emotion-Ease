@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/AdultPreScreeningMCQ3"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/baby_pink"
     android:padding="16dp">
 
@@ -16,34 +17,52 @@
         android:contentDescription="Back"
         android:src="@drawable/ic_arrow_back" />
 
+
     <!-- Heading -->
+
+    <!-- Subheading -->
 
     <!-- Question Card -->
 
-    <!-- Progress Label -->
+    <!-- Progress Bar -->
 
     <TextView
         android:id="@+id/headingText"
-        android:layout_width="280dp"
-        android:layout_height="56dp"
+        android:layout_width="315dp"
+        android:layout_height="38dp"
         android:layout_below="@id/backArrow"
         android:layout_alignParentStart="true"
         android:layout_alignParentEnd="true"
-        android:layout_marginStart="58dp"
-        android:layout_marginTop="31dp"
-        android:layout_marginEnd="57dp"
+        android:layout_marginStart="51dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="51dp"
         android:text="@string/heading"
         android:textAlignment="center"
         android:textColor="#0F0010"
         android:textSize="30sp"
         android:textStyle="bold" />
 
+    <!-- Next Button -->
+
+    <!-- Bottom Navigation Placeholder -->
+
+    <TextView
+        android:id="@+id/subheadingText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/headingText"
+        android:layout_marginTop="27dp"
+        android:text="@string/subheading"
+        android:textAlignment="center"
+        android:textColor="#000000"
+        android:textSize="16sp" />
+
     <LinearLayout
         android:id="@+id/questionCard"
-        android:layout_width="wrap_content"
-        android:layout_height="393dp"
-        android:layout_below="@id/headingText"
-        android:layout_marginTop="23dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/subheadingText"
+        android:layout_marginTop="27dp"
         android:background="@drawable/bg_question_card"
         android:elevation="4dp"
         android:orientation="vertical"
@@ -51,10 +70,10 @@
 
         <TextView
             android:id="@+id/questionText"
-            android:layout_width="341dp"
-            android:layout_height="58dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:text="@string/childpsmcqnothree"
+            android:text="@string/childpsmcqnoone"
             android:textColor="#000000"
             android:textSize="18sp" />
 
@@ -110,23 +129,17 @@
 
     <TextView
         android:id="@+id/progressLabel"
-        android:layout_width="63dp"
+        android:layout_width="73dp"
         android:layout_height="wrap_content"
         android:layout_below="@id/questionCard"
         android:layout_alignParentStart="true"
         android:layout_alignParentEnd="true"
-        android:layout_marginStart="50dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="282dp"
-        android:text="3/10"
+        android:layout_marginStart="49dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="273dp"
+        android:text="1/10"
         android:textColor="#000"
         android:textSize="16sp" />
-
-    <!-- Progress Bar -->
-
-    <!-- Next Button -->
-
-    <!-- Bottom Navigation -->
 
     <ProgressBar
         android:id="@+id/progressBar"
@@ -140,7 +153,7 @@
         android:layout_marginTop="4dp"
         android:layout_marginEnd="27dp"
         android:max="100"
-        android:progress="30"
+        android:progress="10"
         android:progressDrawable="@drawable/custom_progress_bar" />
 
     <Button
@@ -151,12 +164,12 @@
         android:layout_alignParentStart="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginStart="224dp"
+        android:layout_marginStart="228dp"
         android:layout_marginLeft="16dp"
-        android:layout_marginTop="24dp"
-        android:layout_marginEnd="48dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginEnd="27dp"
         android:layout_marginRight="16dp"
-        android:layout_marginBottom="198dp"
+        android:layout_marginBottom="182dp"
         android:backgroundTint="#AB47BC"
         android:text="@string/next_button"
         android:textColor="#FFFFFF" />
@@ -164,16 +177,13 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNavigation"
         android:layout_width="395dp"
-        android:layout_height="78dp"
-        android:layout_alignParentStart="true"
+        android:layout_height="76dp"
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginStart="0dp"
-        android:layout_marginTop="797dp"
+        android:layout_marginTop="799dp"
         android:layout_marginEnd="0dp"
         android:layout_marginBottom="0dp"
         android:background="#EADCF3"
         app:menu="@menu/bottom_nav_menu" />
-
 </RelativeLayout>
