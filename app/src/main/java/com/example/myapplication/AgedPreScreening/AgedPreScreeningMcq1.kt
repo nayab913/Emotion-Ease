@@ -1,4 +1,4 @@
-package com.example.myapplication
+package com.example.myapplication.AgedPreScreening
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,16 +6,17 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.myapplication.R
 import com.example.myapplication.ScreeningData
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
-class AdultPreScreeningMcq5Activity : AppCompatActivity() {
+class AgedPreScreeningMcq1Activity : AppCompatActivity() {
 
     private var selectedScore: Int = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_adult_pre_screening_mcq5)
+        setContentView(R.layout.activity_aged_pre_screening_mcq1)
 
         val backArrow = findViewById<ImageView>(R.id.backArrow)
         val btnNever = findViewById<Button>(R.id.option1)
@@ -51,7 +52,7 @@ class AdultPreScreeningMcq5Activity : AppCompatActivity() {
                 Toast.makeText(this, "Please select an answer", Toast.LENGTH_SHORT).show()
             } else {
                 ScreeningData.answers.add(selectedScore)
-                val intent = Intent(this, AdultPreScreeningMcq6Activity::class.java)
+                val intent = Intent(this, AgedPreScreeningMcq2Activity::class.java)
                 startActivity(intent)
             }
         }

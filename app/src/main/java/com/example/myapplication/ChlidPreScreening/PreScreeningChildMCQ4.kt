@@ -1,22 +1,22 @@
-package com.example.myapplication
+package com.example.myapplication.ChlidPreScreening
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.appcompat.app.AlertDialog
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.myapplication.R
 import com.example.myapplication.ScreeningData
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
-class PreScreeningChildMCQ10Activity : AppCompatActivity() {
+class PreScreeningChildMCQ4Activity : AppCompatActivity() {
 
     private var selectedScore: Int = -1
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_pre_screening_child_mcq10)
+        setContentView(R.layout.activity_pre_screening_child_mcq4)
 
         val backArrow = findViewById<ImageView>(R.id.backArrow)
         val btnNever = findViewById<Button>(R.id.option1)
@@ -52,40 +52,8 @@ class PreScreeningChildMCQ10Activity : AppCompatActivity() {
                 Toast.makeText(this, "Please select an answer", Toast.LENGTH_SHORT).show()
             } else {
                 ScreeningData.answers.add(selectedScore)
-                val totalScore = ScreeningData.answers.sum()
-                val suggestion = when {
-                    totalScore in 0..10 -> "Anxiety"
-                    totalScore in 11..20 -> "ADHD"
-                    totalScore in 21..25 -> "Autism"
-                    totalScore in 26..30 -> "Depression"
-                    else -> "None"
-                }
-
-                val builder = AlertDialog.Builder(this)
-                builder.setTitle("Suggested Questionnaire")
-                builder.setMessage("Based on your answers, we suggest taking the \"$suggestion\" test.\n\nYou can continue or select manually.")
-
-                builder.setPositiveButton("Continue") { dialog, _ ->
-                    val targetActivity = when (suggestion) {
-                        "Anxiety" -> Intent(this, AnxietyQuestionnaireActivity::class.java)
-                        "ADHD" -> Intent(this, AdhdQuestionnaireActivity::class.java)
-                        "Autism" -> Intent(this, AutismQuestionnaireActivity::class.java)
-                        "Depression" -> Intent(this, DepressionQuestionnaireActivity::class.java)
-                        else -> null
-                    }
-                    targetActivity?.let { startActivity(it) }
-                }
-
-                builder.setNegativeButton("Select Manually") { dialog, _ ->
-                    startActivity(
-                        Intent(
-                            this,
-                            SelectQuestionnaireActivity::class.java
-                        )
-                    ) // Create this screen with 4 manual options
-                }
-
-                builder.show()
+                val intent = Intent(this, PreScreeningChildMCQ5Activity::class.java)
+                startActivity(intent)
             }
         }
 
