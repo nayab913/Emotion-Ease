@@ -49,10 +49,14 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.8.2")
     implementation("androidx.constraintlayout:constraintlayout:2.1.4")
 
+    // Circle ImageView
+    implementation ("de.hdodenhof:circleimageview:3.1.0")
+
     // Firebase BoM
     implementation(platform("com.google.firebase:firebase-bom:33.13.0"))
     implementation("com.google.firebase:firebase-analytics")
     implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
     implementation(libs.androidx.activity)
 
     testImplementation("junit:junit:4.13.2")

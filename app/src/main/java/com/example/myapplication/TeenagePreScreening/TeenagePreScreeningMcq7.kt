@@ -1,4 +1,4 @@
-package com.example.myapplication
+package com.example.myapplication.TeenagePreScreening
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,6 +6,9 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.myapplication.BottomNavigationBar.HomeActivity
+import com.example.myapplication.BottomNavigationBar.ProfileActivity
+import com.example.myapplication.R
 import com.example.myapplication.ScreeningData
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -17,7 +20,6 @@ class TeenagePreScreeningMcq7Activity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_teenage_pre_screening_mcq7)
 
-        val backArrow = findViewById<ImageView>(R.id.backArrow)
         val btnNever = findViewById<Button>(R.id.option1)
         val btnSometimes = findViewById<Button>(R.id.option2)
         val btnOften = findViewById<Button>(R.id.option3)
@@ -42,16 +44,13 @@ class TeenagePreScreeningMcq7Activity : AppCompatActivity() {
             highlightSelected(btnAlways, btnNever, btnSometimes, btnOften)
         }
 
-        backArrow.setOnClickListener {
-            finish()
-        }
 
         nextButton.setOnClickListener {
             if (selectedScore == -1) {
                 Toast.makeText(this, "Please select an answer", Toast.LENGTH_SHORT).show()
             } else {
                 ScreeningData.answers.add(selectedScore)
-                val intent = Intent(this, TeenagePreScreeningMcq8Activity:class.java)
+                val intent = Intent(this, TeenagePreScreeningMcq8Activity::class.java)
                 startActivity(intent)
             }
         }

@@ -1,18 +1,21 @@
+package com.example.myapplication.BottomNavigationBar
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AlertDialog
+import com.example.myapplication.R
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import de.hdodenhof.circleimageview.CircleImageView
 
 class ProfileActivity : AppCompatActivity() {
 
-    private lateinit var tvNickname: TextView
-    private lateinit var tvLastActive: TextView
-    private lateinit var tvSessions: TextView
-    private lateinit var tvProgress: TextView
+    private lateinit var Nickname: TextView
+    private lateinit var last_active: TextView
+    private lateinit var total_sessions: TextView
+    private lateinit var tvprogress: TextView
     private lateinit var imgAvatar: CircleImageView
     private lateinit var btnEditNickname: Button
 
@@ -23,12 +26,40 @@ class ProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile)
 
-        tvNickname = findViewById(R.id.tvNickname)
-        tvLastActive = findViewById(R.id.tvAnonymous)  // ya jo id tumne "Last Active" k liye rakhi hai
-        tvSessions = findViewById(R.id.tvSessions)
-        tvProgress = findViewById(R.id.tvProgress)
+        Nickname = findViewById(R.id.Nickname)
+        last_active = findViewById(R.id.last_active)
+        total_sessions = findViewById(R.id.total_sessions)
+        tvprogress = findViewById(R.id.tvprogress)
         imgAvatar = findViewById(R.id.imgAvatar)
         btnEditNickname = findViewById(R.id.btnEditNickname)
+
+        //edit nickname
+        btnEditNickname.setOnClickListener {
+            val builder = AlertDialog.Builder(this)
+            builder.setTitle("Edit Nickname")
+            builder.setMessage("Do you want to change your nickname?")
+            builder.setPositiveButton("Yes") { _, _ ->
+                Nickname.text = "Nickname: New Name"
+                Toast.makeText(this, "Nickname updated!", Toast.LENGTH_SHORT).show()
+            }
+            builder.setNegativeButton("Cancel", null)
+            builder.show()
+        }
+
+        //choose avatar
+        imgAvatar.setOnClickListener {
+            val options = arrayOf("Male", "Female")
+
+            AlertDialog.Builder(this)
+                .setTitle("Select Avatar")
+                .setItems(options) { _, which ->
+                    when (which) {
+                        0 -> imgAvatar.setImageResource(R.drawable.male_avatar)   // male picture
+                        1 -> imgAvatar.setImageResource(R.drawable.female_avatar) // female picture
+                    }
+                }
+                .show()
+        }
 
         loadUserProfile()
     }
@@ -54,10 +85,10 @@ class ProfileActivity : AppCompatActivity() {
                     val progress = (completedLessons * 100 / totalLessons).toInt()
 
                     // Set values in UI
-                    tvNickname.text = "Nickname: $nickname"
-                    tvLastActive.text = "Last Active: $lastActive"
-                    tvSessions.text = "Total Sessions: $totalSessions"
-                    tvProgress.text = "Progress: $progress%"
+                    Nickname.text = "Nickname: $nickname"
+                    last_active.text = "Last Active: $lastActive"
+                    total_sessions.text = "Total Sessions: $totalSessions"
+                    tvprogress.text = "Progress: $progress%"
 
                     // Avatar set (male/female)
                     if (avatar == "male") {

@@ -1,4 +1,4 @@
-package com.example.myapplication
+package com.example.myapplication.ChildPreScreening
 
 import android.content.Intent
 import android.os.Bundle
@@ -6,6 +6,10 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.myapplication.BottomNavigationBar.HomeActivity
+import com.example.myapplication.BottomNavigationBar.ProfileActivity
+import com.example.myapplication.R
+import com.example.myapplication.ScreeningData
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class PreScreeningChildMCQ2Activity : AppCompatActivity() {
@@ -16,7 +20,6 @@ class PreScreeningChildMCQ2Activity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pre_screening_child_mcq2)
 
-        val backArrow = findViewById<ImageView>(R.id.backArrow)
         val btnNever = findViewById<Button>(R.id.option1)
         val btnSometimes = findViewById<Button>(R.id.option2)
         val btnOften = findViewById<Button>(R.id.option3)
@@ -39,10 +42,6 @@ class PreScreeningChildMCQ2Activity : AppCompatActivity() {
         btnAlways.setOnClickListener {
             selectedScore = 3
             highlightSelected(btnAlways, btnNever, btnSometimes, btnOften)
-        }
-
-        backArrow.setOnClickListener {
-            finish()
         }
 
         nextButton.setOnClickListener {

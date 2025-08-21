@@ -3,18 +3,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/baby_pink"
-    android:padding="16dp">
+    android:background="@drawable/bg_gradient">
 
-    <!-- Back Arrow -->
-    <ImageView
-        android:id="@+id/backArrow"
-        android:layout_width="47dp"
-        android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentTop="true"
-        android:contentDescription="Back"
-        android:src="@drawable/ic_arrow_back" />
+
 
     <!-- Heading -->
 
@@ -24,11 +15,10 @@
         android:id="@+id/headingText"
         android:layout_width="282dp"
         android:layout_height="59dp"
-        android:layout_below="@id/backArrow"
         android:layout_alignParentStart="true"
         android:layout_alignParentEnd="true"
         android:layout_marginStart="56dp"
-        android:layout_marginTop="31dp"
+        android:layout_marginTop="50dp"
         android:layout_marginEnd="57dp"
         android:text="@string/heading"
         android:textAlignment="center"
@@ -40,10 +30,14 @@
 
     <LinearLayout
         android:id="@+id/questionCard"
-        android:layout_width="wrap_content"
-        android:layout_height="382dp"
+        android:layout_width="369dp"
+        android:layout_height="378dp"
+        android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
-        android:layout_marginTop="132dp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="21dp"
+        android:layout_marginTop="152dp"
+        android:layout_marginEnd="21dp"
         android:background="@drawable/bg_question_card"
         android:elevation="4dp"
         android:orientation="vertical"
@@ -145,18 +139,18 @@
 
     <Button
         android:id="@+id/nextButton"
-        android:layout_width="124dp"
-        android:layout_height="79dp"
+        android:layout_width="131dp"
+        android:layout_height="73dp"
         android:layout_below="@+id/progressBar"
         android:layout_alignParentStart="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginStart="243dp"
+        android:layout_marginStart="263dp"
         android:layout_marginLeft="16dp"
-        android:layout_marginTop="34dp"
-        android:layout_marginEnd="28dp"
+        android:layout_marginTop="39dp"
+        android:layout_marginEnd="17dp"
         android:layout_marginRight="16dp"
-        android:layout_marginBottom="201dp"
+        android:layout_marginBottom="208dp"
         android:backgroundTint="#AB47BC"
         android:text="@string/next_button"
         android:textColor="#FFFFFF" />
@@ -168,9 +162,9 @@
         android:layout_alignParentTop="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginTop="790dp"
-        android:layout_marginEnd="0dp"
-        android:layout_marginBottom="0dp"
+        android:layout_marginTop="788dp"
+        android:layout_marginEnd="9dp"
+        android:layout_marginBottom="2dp"
         android:background="#EADCF3"
         app:menu="@menu/bottom_nav_menu" />
 </RelativeLayout>

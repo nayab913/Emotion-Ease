@@ -4,13 +4,19 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
+import com.example.myapplication.ChildPreScreening.PreScreeeningChildMCQ1Activity
+import com.example.myapplication.TeenagePreScreening.TeenagePreScreeningMcq1Activity
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import androidx.appcompat.widget.Toolbar
 
 class AgeGroupSelectionActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_age_group_selection)
+
+        val toolbar: Toolbar = findViewById(R.id.toolbar)
+        ToolbarHelper().setupToolbar(this, toolbar)
 
         // Bottom Navigation (Optional: your existing code)
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
@@ -24,7 +30,7 @@ class AgeGroupSelectionActivity : AppCompatActivity() {
                     // startActivity(Intent(this, ProfileActivity::class.java))
                     true
                 }
-                R.id.settings -> {
+                R.id.setting -> {
                     // startActivity(Intent(this, SettingsActivity::class.java))
                     true
                 }
@@ -39,22 +45,22 @@ class AgeGroupSelectionActivity : AppCompatActivity() {
         val agedGroup = findViewById<LinearLayout>(R.id.fourthagegroup) // 41–50
 
         kidsGroup.setOnClickListener {
-            val intent = Intent(this, PreScreeeningChildMCQ1::class.java)
+            val intent = Intent(this, PreScreeeningChildMCQ1Activity::class.java)
             startActivity(intent)
         }
 
         teenGroup.setOnClickListener {
-            val intent = Intent(this, TeenMcq1Activity::class.java)
+            val intent = Intent(this, TeenagePreScreeningMcq1Activity::class.java)
             startActivity(intent)
         }
 
         adultGroup.setOnClickListener {
-            val intent = Intent(this, AdultMcq1Activity::class.java)
+            val intent = Intent(this, AdultPreScreeningMcq1Activity::class.java)
             startActivity(intent)
         }
 
         agedGroup.setOnClickListener {
-            val intent = Intent(this, AgedMcq1Activity::class.java)
+            val intent = Intent(this, AgedPreScreeningMcq1Activity::class.java)
             startActivity(intent)
         }
     }

@@ -9,6 +9,45 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
         <activity
+            android:name=".Setting"
+            android:exported="false" />
+        <activity
+            android:name=".Profile"
+            android:exported="false" />
+        <activity
+            android:name=".Home"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq10"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq9"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq8"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq7"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq6"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq5"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq4"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq3"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq2"
+            android:exported="false" />
+        <activity
+            android:name=".TeenagePreScreeningMcq1"
+            android:exported="false" />
+        <activity
             android:name=".PreScreeningChildMCQ1"
             android:exported="false" />
         <activity
