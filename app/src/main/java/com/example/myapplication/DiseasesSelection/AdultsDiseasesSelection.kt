@@ -1,0 +1,91 @@
+package com.example.myapplication.DiseasesSelection
+
+import com.google.firebase.firestore.FirebaseFirestore
+import android.os.Bundle
+import android.widget.LinearLayout
+import android.widget.Toast
+import android.content.Intent
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
+import com.example.AdultsDiseases.AdultsDisease1Activity
+import com.example.AdultsDiseases.AdultsDisease2Activity
+import com.example.AdultsDiseases.AdultsDisease3Activity
+import com.example.AdultsDiseases.AdultsDisease4Activity
+import com.example.myapplication.BottomNavigationBar.HomeActivity
+import com.example.myapplication.BottomNavigationBar.ProfileActivity
+import com.example.myapplication.BottomNavigationBar.SettingActivity
+import com.example.myapplication.R
+import com.example.myapplication.ToolbarHelper
+import com.example.myapplication.BottomNavHelper
+import com.google.android.material.bottomnavigation.BottomNavigationView
+
+class AdultsDiseasesSelectionActivity : AppCompatActivity() {
+
+    private lateinit var firstAdultsDisease: LinearLayout
+    private lateinit var secondAdultsDisease: LinearLayout
+    private lateinit var thirdAdultsDisease: LinearLayout
+    private lateinit var fourthAdultsDisease: LinearLayout
+
+    private val db = FirebaseFirestore.getInstance()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_adults_diseases_selection)
+
+        val toolbar: Toolbar = findViewById(R.id.toolbar)
+        ToolbarHelper().setupToolbar(this, toolbar)
+
+        BottomNavHelper.setupIfPresent(this)
+
+        // Init views
+        firstAdultsDisease = findViewById(R.id.firstadultsdisease)
+        secondAdultsDisease = findViewById(R.id.secondadultsdisease)
+        thirdAdultsDisease = findViewById(R.id.thirdadultsdisease)
+        fourthAdultsDisease = findViewById(R.id.fourthadultsdisease)
+
+        // OnClicks
+        firstAdultsDisease.setOnClickListener {
+            saveSelectionToFirestore("Generalized Anxiety Disorder")
+            openQuestionnaire(AdultsDisease1Activity::class.java)
+        }
+
+        secondAdultsDisease.setOnClickListener {
+            saveSelectionToFirestore("Sleep-Wake Disorder")
+            openQuestionnaire(AdultsDisease2Activity::class.java)
+        }
+
+        thirdAdultsDisease.setOnClickListener {
+            saveSelectionToFirestore("Illness Anxiety Disorder")
+            openQuestionnaire(AdultsDisease3Activity::class.java)
+        }
+
+        fourthAdultsDisease.setOnClickListener {
+            saveSelectionToFirestore("Persistent Complex Bereavement Disorder")
+            openQuestionnaire(AdultsDisease4Activity::class.java)
+        }
+    }
+
+    private fun openQuestionnaire(activityClass: Class<*>) {
+        val intent = Intent(this, activityClass)
+        startActivity(intent)
+    }
+
+    private fun saveSelectionToFirestore(diseaseName: String) {
+        val userId = "user_${System.currentTimeMillis()}"
+
+        val data = hashMapOf(
+            "userId" to userId,
+            "disease" to diseaseName,
+            "timestamp" to System.currentTimeMillis()
+        )
+
+        db.collection("UserSelections")
+            .add(data)
+            .addOnSuccessListener {
+                Toast.makeText(this, "Saved: $diseaseName", Toast.LENGTH_SHORT).show()
+            }
+            .addOnFailureListener {
+                Toast.makeText(this, "Error saving selection", Toast.LENGTH_SHORT).show()
+            }
+    }
+}

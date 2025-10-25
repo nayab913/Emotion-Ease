@@ -9,7 +9,7 @@ android:id="@+id/profile"
 android:icon="@drawable/ic_profile"
 android:title="Profile" />
 <item
-android:id="@+id/settings"
+android:id="@+id/setting"
 android:icon="@drawable/settings"
-android:title="Settings" />
+android:title="Setting" />
     </menu>

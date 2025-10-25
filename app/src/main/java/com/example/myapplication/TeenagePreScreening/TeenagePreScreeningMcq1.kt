@@ -7,12 +7,9 @@ import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-import com.example.myapplication.BottomNavigationBar.HomeActivity
-import com.example.myapplication.BottomNavigationBar.ProfileActivity
 import com.example.myapplication.R
 import com.example.myapplication.ScreeningData
 import com.example.myapplication.ToolbarHelper
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 
 class TeenagePreScreeningMcq1Activity : AppCompatActivity() {
@@ -23,6 +20,9 @@ class TeenagePreScreeningMcq1Activity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_teenage_pre_screening_mcq1)
 
+        // Start of flow: reset any previous answers
+        ScreeningData.answers.clear()
+
         val toolbar: Toolbar = findViewById(R.id.toolbar)
         ToolbarHelper().setupToolbar(this, toolbar)
 
@@ -31,7 +31,6 @@ class TeenagePreScreeningMcq1Activity : AppCompatActivity() {
         val btnOften = findViewById<Button>(R.id.option3)
         val btnAlways = findViewById<Button>(R.id.option4)
         val nextButton = findViewById<Button>(R.id.nextButton)
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
 
         btnNever.setOnClickListener {
             selectedScore = 0
@@ -61,23 +60,6 @@ class TeenagePreScreeningMcq1Activity : AppCompatActivity() {
             }
         }
 
-        bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.home -> {
-                    startActivity(Intent(this, HomeActivity::class.java))
-                    true
-                }
-                R.id.profile -> {
-                    startActivity(Intent(this, ProfileActivity::class.java))
-                    true
-                }
-                R.id.settings -> {
-                    startActivity(Intent(this, SettingsActivity::class.java))
-                    true
-                }
-                else -> false
-            }
-        }
     }
 
     private fun highlightSelected(selected: Button, vararg others: Button) {

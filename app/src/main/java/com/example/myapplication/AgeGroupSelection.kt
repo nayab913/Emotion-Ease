@@ -4,10 +4,15 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
-import com.example.myapplication.ChildPreScreening.PreScreeeningChildMCQ1Activity
 import com.example.myapplication.TeenagePreScreening.TeenagePreScreeningMcq1Activity
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import androidx.appcompat.widget.Toolbar
+import com.example.myapplication.AdultPreScreening.AdultPreScreeningMcq1Activity
+import com.example.myapplication.AgedPreScreening.AgedPreScreeningMcq1Activity
+import com.example.myapplication.BottomNavigationBar.HomeActivity
+import com.example.myapplication.BottomNavigationBar.ProfileActivity
+import com.example.myapplication.BottomNavigationBar.SettingActivity
+import com.example.myapplication.ChildPreScreening.PreScreeeningChildMCQ1Activity
 
 class AgeGroupSelectionActivity : AppCompatActivity() {
 
@@ -18,20 +23,19 @@ class AgeGroupSelectionActivity : AppCompatActivity() {
         val toolbar: Toolbar = findViewById(R.id.toolbar)
         ToolbarHelper().setupToolbar(this, toolbar)
 
-        // Bottom Navigation (Optional: your existing code)
         val bottomNavigation = findViewById<BottomNavigationView>(R.id.bottomNavigation)
         bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
                 R.id.home -> {
-                    // startActivity(Intent(this, HomeActivity::class.java))
+                    startActivity(Intent(this, HomeActivity::class.java))
                     true
                 }
                 R.id.profile -> {
-                    // startActivity(Intent(this, ProfileActivity::class.java))
+                    startActivity(Intent(this, ProfileActivity::class.java))
                     true
                 }
                 R.id.setting -> {
-                    // startActivity(Intent(this, SettingsActivity::class.java))
+                    startActivity(Intent(this, SettingActivity::class.java))
                     true
                 }
                 else -> false

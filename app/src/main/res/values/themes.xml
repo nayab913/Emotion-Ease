@@ -1,13 +1,31 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-
     <!-- Base application theme -->
     <style name="Base.Theme.MyApplication" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- You can define primary, background, etc., colors here if needed -->
+        <!-- Primary colors -->
+        <item name="colorPrimary">@color/md_theme_light_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_light_onPrimary</item>
+
+        <!-- Surface colors -->
+        <item name="colorSurface">@color/md_theme_light_surface</item>
+        <item name="colorOnSurface">@color/md_theme_light_onSurface</item>
+
+        <!-- Background colors -->
+        <item name="android:colorBackground">@color/md_theme_light_background</item>
+        <item name="colorOnBackground">@color/md_theme_light_onBackground</item>
+
+        <!-- Window background -->
+        <item name="android:windowBackground">@color/md_theme_light_background</item>
+
+        <!-- Text colors -->
+        <item name="android:textColorPrimary">@color/md_theme_light_onSurface</item>
+        <item name="android:textColorSecondary">@color/md_theme_light_onSurface</item>
     </style>
 
-    <!-- Actual app theme where we disable icon tint -->
-    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication">
-        <item name="android:icon">@null</item>
-    </style>
+    <!-- Actual app theme -->
+    <style name="Theme.MyApplication" parent="Base.Theme.MyApplication" />
 
+    <!-- Button styles -->
+    <style name="Widget.App.Button" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/md_theme_light_onPrimary</item>
+    </style>
 </resources>

@@ -1,20 +1,11 @@
-<<<<<<<< HEAD:app/src/main/java/com/example/myapplication/ChildPreScreening/PreScreeningChildMCQ3.kt
 package com.example.myapplication.ChildPreScreening
-========
-package com.example.myapplication.ChlidPreScreening
->>>>>>>> 8d80fe3045207a69f7287152db898f0ce0d9e56d:app/src/main/java/com/example/myapplication/ChlidPreScreening/PreScreeningChildMCQ3.kt
-
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-<<<<<<<< HEAD:app/src/main/java/com/example/myapplication/ChildPreScreening/PreScreeningChildMCQ3.kt
-import com.example.myapplication.BottomNavigationBar.HomeActivity
-import com.example.myapplication.BottomNavigationBar.ProfileActivity
-========
->>>>>>>> 8d80fe3045207a69f7287152db898f0ce0d9e56d:app/src/main/java/com/example/myapplication/ChlidPreScreening/PreScreeningChildMCQ3.kt
+import com.example.myapplication.ChildPreScreening.PreScreeningChildMCQ4Activity
 import com.example.myapplication.R
 import com.example.myapplication.ScreeningData
 import com.google.android.material.bottomnavigation.BottomNavigationView
@@ -62,23 +53,6 @@ class PreScreeningChildMCQ3Activity : AppCompatActivity() {
             }
         }
 
-        bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.home -> {
-                    startActivity(Intent(this, HomeActivity::class.java))
-                    true
-                }
-                R.id.profile -> {
-                    startActivity(Intent(this, ProfileActivity::class.java))
-                    true
-                }
-                R.id.settings -> {
-                    startActivity(Intent(this, SettingsActivity::class.java))
-                    true
-                }
-                else -> false
-            }
-        }
     }
 
     private fun highlightSelected(selected: Button, vararg others: Button) {

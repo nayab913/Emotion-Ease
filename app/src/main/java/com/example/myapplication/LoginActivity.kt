@@ -55,7 +55,7 @@ class LoginActivity : AppCompatActivity() {
                 if (task.isSuccessful) {
                     Toast.makeText(this, "Login successful!", Toast.LENGTH_SHORT).show()
                     // Go to Age Group Selection page
-                    val intent = Intent(this, AgeGroupSelectionActivity::class.java)
+                    val intent = Intent(this, DisclaimerActivity::class.java)
                     startActivity(intent)
                     finish()
                 } else {

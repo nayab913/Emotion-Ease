@@ -6,11 +6,8 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.myapplication.BottomNavigationBar.HomeActivity
-import com.example.myapplication.BottomNavigationBar.ProfileActivity
 import com.example.myapplication.R
 import com.example.myapplication.ScreeningData
-import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class TeenagePreScreeningMcq5Activity : AppCompatActivity() {
 
@@ -25,7 +22,6 @@ class TeenagePreScreeningMcq5Activity : AppCompatActivity() {
         val btnOften = findViewById<Button>(R.id.option3)
         val btnAlways = findViewById<Button>(R.id.option4)
         val nextButton = findViewById<Button>(R.id.nextButton)
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNavigation)
 
         btnNever.setOnClickListener {
             selectedScore = 0
@@ -55,23 +51,6 @@ class TeenagePreScreeningMcq5Activity : AppCompatActivity() {
             }
         }
 
-        bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.home -> {
-                    startActivity(Intent(this, HomeActivity::class.java))
-                    true
-                }
-                R.id.profile -> {
-                    startActivity(Intent(this, ProfileActivity::class.java))
-                    true
-                }
-                R.id.settings -> {
-                    startActivity(Intent(this, SettingsActivity::class.java))
-                    true
-                }
-                else -> false
-            }
-        }
     }
 
     private fun highlightSelected(selected: Button, vararg others: Button) {

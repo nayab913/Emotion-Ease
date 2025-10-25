@@ -9,7 +9,7 @@ import com.google.firebase.auth.AuthResult
 
 class SignupActivity : AppCompatActivity() {
 
-    // Declare UI elements
+    // Declared UI elements
     private lateinit var nameEditText: EditText
     private lateinit var emailEditText: EditText
     private lateinit var passwordEditText: EditText

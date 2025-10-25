@@ -12,18 +12,11 @@ android:layout_height="match_parent"
     android:gravity="center"
     android:padding="24dp">
 
-    <ImageView
-        android:layout_width="253dp"
-        android:layout_height="148dp"
-        android:layout_gravity="center"
-        android:layout_marginBottom="0dp"
-        android:contentDescription="@string/logo_description"
-        android:src="@drawable/logo3" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="15dp"
+        android:layout_marginTop="125dp"
         android:gravity="center"
         android:text="@string/emotion_ease"
         android:textColor="#000000"
@@ -37,7 +30,7 @@ android:layout_height="match_parent"
         android:gravity="center"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="30dp" />
+        android:layout_marginBottom="40dp" />
 
     <!-- Tabs (Just UI for now) -->
     <LinearLayout
@@ -70,7 +63,7 @@ android:layout_height="match_parent"
         android:id="@+id/emailEditText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="15dp"
+        android:layout_marginBottom="20dp"
         android:background="@drawable/input_field"
         android:hint="@string/enter_email"
         android:padding="12dp" />

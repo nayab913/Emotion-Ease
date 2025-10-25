@@ -1,16 +1,26 @@
 package com.example.myapplication.BottomNavigationBar
+import android.content.Intent
+import android.content.SharedPreferences
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.Switch
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.Toolbar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDelegate
+import com.example.myapplication.LoginActivity
 import com.example.myapplication.R
+import com.example.myapplication.ToolbarHelper
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import de.hdodenhof.circleimageview.CircleImageView
 
 class ProfileActivity : AppCompatActivity() {
+
 
     private lateinit var Nickname: TextView
     private lateinit var last_active: TextView
@@ -26,6 +36,10 @@ class ProfileActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile)
 
+        val toolbar: androidx.appcompat.widget.Toolbar = findViewById(R.id.toolbar)
+        ToolbarHelper().setupToolbar(this, toolbar)
+
+
         Nickname = findViewById(R.id.Nickname)
         last_active = findViewById(R.id.last_active)
         total_sessions = findViewById(R.id.total_sessions)
@@ -33,34 +47,36 @@ class ProfileActivity : AppCompatActivity() {
         imgAvatar = findViewById(R.id.imgAvatar)
         btnEditNickname = findViewById(R.id.btnEditNickname)
 
-        //edit nickname
         btnEditNickname.setOnClickListener {
+            val editText = android.widget.EditText(this)
+            editText.hint = "Enter new nickname"
+
             val builder = AlertDialog.Builder(this)
             builder.setTitle("Edit Nickname")
-            builder.setMessage("Do you want to change your nickname?")
-            builder.setPositiveButton("Yes") { _, _ ->
-                Nickname.text = "Nickname: New Name"
-                Toast.makeText(this, "Nickname updated!", Toast.LENGTH_SHORT).show()
+            builder.setView(editText) // 👈 this adds the input box
+            builder.setPositiveButton("Save") { _, _ ->
+                val newName = editText.text.toString().trim()
+                if (newName.isNotEmpty()) {
+                    Nickname.text = "Nickname: $newName"
+
+                    val userId = auth.currentUser?.uid
+                    if (userId != null) {
+                        db.collection("users").document(userId)
+                            .update("nickname", newName)
+                            .addOnSuccessListener {
+                                Toast.makeText(this, "Nickname updated!", Toast.LENGTH_SHORT).show()
+                            }
+                            .addOnFailureListener {
+                                Toast.makeText(this, "Failed to update nickname", Toast.LENGTH_SHORT).show()
+                            }
+                    }
+                } else {
+                    Toast.makeText(this, "Please enter a name", Toast.LENGTH_SHORT).show()
+                }
             }
             builder.setNegativeButton("Cancel", null)
             builder.show()
         }
-
-        //choose avatar
-        imgAvatar.setOnClickListener {
-            val options = arrayOf("Male", "Female")
-
-            AlertDialog.Builder(this)
-                .setTitle("Select Avatar")
-                .setItems(options) { _, which ->
-                    when (which) {
-                        0 -> imgAvatar.setImageResource(R.drawable.male_avatar)   // male picture
-                        1 -> imgAvatar.setImageResource(R.drawable.female_avatar) // female picture
-                    }
-                }
-                .show()
-        }
-
         loadUserProfile()
     }
 

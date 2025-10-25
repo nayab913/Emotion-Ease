@@ -18,7 +18,6 @@ class AdultPreScreeningMcq5Activity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_adult_pre_screening_mcq5)
 
-        val backArrow = findViewById<ImageView>(R.id.backArrow)
         val btnNever = findViewById<Button>(R.id.option1)
         val btnSometimes = findViewById<Button>(R.id.option2)
         val btnOften = findViewById<Button>(R.id.option3)
@@ -43,9 +42,6 @@ class AdultPreScreeningMcq5Activity : AppCompatActivity() {
             highlightSelected(btnAlways, btnNever, btnSometimes, btnOften)
         }
 
-        backArrow.setOnClickListener {
-            finish()
-        }
 
         nextButton.setOnClickListener {
             if (selectedScore == -1) {
@@ -57,23 +53,6 @@ class AdultPreScreeningMcq5Activity : AppCompatActivity() {
             }
         }
 
-        bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.home -> {
-                    startActivity(Intent(this, HomeActivity::class.java))
-                    true
-                }
-                R.id.profile -> {
-                    startActivity(Intent(this, ProfileActivity::class.java))
-                    true
-                }
-                R.id.settings -> {
-                    startActivity(Intent(this, SettingsActivity::class.java))
-                    true
-                }
-                else -> false
-            }
-        }
     }
 
     private fun highlightSelected(selected: Button, vararg others: Button) {

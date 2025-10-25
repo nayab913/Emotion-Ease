@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <color name="md_theme_light_primary">#6750A4</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_surface">#FFFBFE</color>
+    <color name="md_theme_light_onSurface">#1C1B1F</color>
+    <color name="md_theme_light_background">#FFFBFE</color>
+    <color name="md_theme_light_onBackground">#1C1B1F</color>
+    //custom color
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="green">#D6FAD6</color>
@@ -8,4 +15,17 @@
     <color name="baby_pink">#ffd9d7</color>
     <color name="light_green">#A0D6A7</color>
     <color name="light_purple"> #EADCF3</color>
+    <color name="primary_blue">#1976D2</color>
+    <color name="light_blue">#E3F2FD</color>
+    <color name="green_low">#4CAF50</color>
+    <color name="green_low_pressed">#388E3C</color>
+    <color name="orange_moderate">#FF9800</color>
+    <color name="orange_moderate_pressed">#F57C00</color>
+    <color name="red_high">#F44336</color>
+    <color name="red_high_pressed">#D32F2F</color>
+    <color name="text_primary">#2E3A59</color>
+    <color name="text_secondary">#555555</color>
+    <color name="background_gray">#F5F5F5</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="border_gray">#E0E0E0</color>
 </resources>

@@ -1,110 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.myapplication">
 
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/emotion_ease"
-        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="myapplication"
+        android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
-        <activity
-            android:name=".Setting"
-            android:exported="false" />
-        <activity
-            android:name=".Profile"
-            android:exported="false" />
-        <activity
-            android:name=".Home"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq10"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq9"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq8"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq7"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq6"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq5"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq4"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq3"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq2"
-            android:exported="false" />
-        <activity
-            android:name=".TeenagePreScreeningMcq1"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ1"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ3"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ2"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeeningChildMCQ1"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ10"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ9"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ8"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ7"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ6"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ5"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeningChildMCQ4"
-            android:exported="false" />
-        <activity
-            android:name=".PreScreeeningChildMCQ3"
-            android:exported="false" />
-        <activity
-            android:name=".AgeGroupSelection"
-            android:exported="false" />
-        <activity
-            android:name=".SignupActivity"
-            android:exported="false" />
-        <activity
-            android:name=".LoginActivity"
-            android:exported="false" />
+
+        <!-- Main Launcher Activity -->
         <activity
             android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <meta-data
-            android:name="preloaded_fonts"
-            android:resource="@array/preloaded_fonts" />
-    </application>
+        <!-- Authentication and Initial Screens -->
+        <activity android:name=".SignupActivity" />
+        <activity android:name=".LoginActivity" />
+        <activity android:name=".AgeGroupSelectionActivity" />
+        <activity android:name=".DisclaimerActivity" />
 
+        <!-- Child Activities -->
+        <activity android:name=".ChildPreScreening.PreScreeeningChildMCQ1Activity" />
+        <activity android:name=".ChildPreScreening.PreScreeningChildMCQ2Activity" />
+        <activity android:name=".ChildPreScreening.PreScreeningChildMCQ3Activity" />
+        <activity android:name=".ChildPreScreening.PreScreeningChildMCQ4Activity" />
+        <activity android:name=".ChildPreScreening.PreScreeningChildMCQ5Activity" />
+        <activity android:name=".ChildPreScreening.PreScreeningChildMCQ6Activity" />
+        <activity android:name=".ChildPreScreening.PreScreeningChildMCQ7Activity" />
+        <activity android:name=".ChildPreScreening.PreScreeningChildMCQ8Activity" />
+        <activity android:name=".ChildPreScreening.PreScreeningChildMCQ9Activity" />
+        <activity android:name=".ChildPreScreening.PreScreeningChildMCQ10Activity" />
+        <activity android:name="com.example.ChildDiseases.ChildDisease1Activity" />
+        <activity android:name="com.example.ChildDiseases.ChildDisease2Activity" />
+        <activity android:name="com.example.ChildDiseases.ChildDisease3Activity" />
+        <activity android:name="com.example.ChildDiseases.ChildDisease4Activity" />
+        <activity android:name=".ChildDiseaseDiagnosis.ChildDisease1DiagnosisActivity" />
+        <activity android:name=".ChildDiseaseDiagnosis.ChildDisease2DiagnosisActivity" />
+        <activity android:name=".ChildDiseaseDiagnosis.ChildDisease3DiagnosisActivity" />
+        <activity android:name=".ChildDiseaseDiagnosis.ChildDisease4DiagnosisActivity" />
+
+        <!-- Teenage Activities -->
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq1Activity" />
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq2Activity" />
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq3Activity" />
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq4Activity" />
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq5Activity" />
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq6Activity" />
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq7Activity" />
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq8Activity" />
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq9Activity" />
+        <activity android:name=".TeenagePreScreening.TeenagePreScreeningMcq10Activity" />
+        <activity android:name="com.example.TeenageDiseases.TeenageDisease1Activity" />
+        <activity android:name="com.example.TeenageDiseases.TeenageDisease2Activity" />
+        <activity android:name="com.example.TeenageDiseases.TeenageDisease3Activity" />
+        <activity android:name="com.example.TeenageDiseases.TeenageDisease4Activity" />
+        <activity android:name=".TeenageDiseaseDiagnosis.TeenageDisease1DiagnosisActivity" />
+        <activity android:name=".TeenageDiseaseDiagnosis.TeenageDisease2DiagnosisActivity" />
+        <activity android:name=".TeenageDiseaseDiagnosis.TeenageDisease3DiagnosisActivity" />
+        <activity android:name=".TeenageDiseaseDiagnosis.TeenageDisease4DiagnosisActivity" />
+
+        <!-- Young Adults Activities -->
+        <activity android:name="com.example.YoungAdultsDiseases.YoungAdultsDisease1Activity" />
+        <activity android:name="com.example.YoungAdultsDiseases.YoungAdultsDisease2Activity" />
+        <activity android:name="com.example.YoungAdultsDiseases.YoungAdultsDisease3Activity" />
+        <activity android:name="com.example.YoungAdultsDiseases.YoungAdultsDisease4Activity" />
+        <activity android:name=".YoungAdultsDiseaseDiagnosis.YoungAdultsDisease1DiagnosisActivity" />
+        <activity android:name=".YoungAdultsDiseaseDiagnosis.YoungAdultsDisease2DiagnosisActivity" />
+        <activity android:name=".YoungAdultsDiseaseDiagnosis.YoungAdultsDisease3DiagnosisActivity" />
+        <activity android:name=".YoungAdultsDiseaseDiagnosis.YoungAdultsDisease4DiagnosisActivity" />
+
+        <!-- Adult Activities -->
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMcq1Activity" />
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMcq2Activity" />
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMcq3Activity" />
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMcq4Activity" />
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMcq5Activity" />
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMcq6Activity" />
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMcq7Activity" />
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMcq8Activity" />
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMcq9Activity" />
+        <activity android:name=".AdultPreScreening.AdultPreScreeningMCQ10Activity" />
+        <activity android:name="com.example.AdultsDiseases.AdultsDisease1Activity" />
+        <activity android:name="com.example.AdultsDiseases.AdultsDisease2Activity" />
+        <activity android:name="com.example.AdultsDiseases.AdultsDisease3Activity" />
+        <activity android:name="com.example.AdultsDiseases.AdultsDisease4Activity" />
+        <activity android:name=".AdultsDiseaseDiagnosis.AdultsDisease1DiagnosisActivity" />
+        <activity android:name=".AdultsDiseaseDiagnosis.AdultsDisease2DiagnosisActivity" />
+        <activity android:name=".AdultsDiseaseDiagnosis.AdultsDisease3DiagnosisActivity" />
+        <activity android:name=".AdultsDiseaseDiagnosis.AdultsDisease4DiagnosisActivity" />
+
+        <!-- Aged Pre-screening Activities -->
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq1Activity" />
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq2Activity" />
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq3Activity" />
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq4Activity" />
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq5Activity" />
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq6Activity" />
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq7Activity" />
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq8Activity" />
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq9Activity" />
+        <activity android:name=".AgedPreScreening.AgedPreScreeningMcq10Activity" />
+
+        <!-- Diseases Selection Activities -->
+        <activity android:name=".DiseasesSelection.ChildDiseasesSelectionActivity" />
+        <activity android:name=".DiseasesSelection.TeenageDiseasesSelectionActivity" />
+        <activity android:name=".DiseasesSelection.YoungAdultsDiseasesSelectionActivity" />
+        <activity android:name=".DiseasesSelection.AdultsDiseasesSelectionActivity" />
+
+        <!-- Bottom Navigation Activities -->
+        <activity android:name=".BottomNavigationBar.HomeActivity" />
+        <activity android:name=".BottomNavigationBar.ProfileActivity" />
+        <activity android:name=".BottomNavigationBar.SettingActivity" />
+
+    </application>
 </manifest>
